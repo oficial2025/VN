@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEMA VNGREEN</title>
+    <style>
+        /* RESET BÁSICO */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* FUNDO ESCURO E FONTE */
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow: hidden; /* Esconde o que passar da tela */
+            position: relative;
+        }
+
+        /* ELEMENTOS DE SORTE NO FUNDO (ENFEITES) */
+        .fundo-sorte {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.15;
+            z-index: 0;
+        }
+        .trevo1 { top: 10%; left: 5%; color: #39ff14; }
+        .trevo2 { top: 80%; left: 85%; color: #39ff14; }
+        .trevo3 { top: 70%; left: 10%; color: #ff107a; }
+        .trevo4 { top: 15%; left: 80%; color: #ff107a; font-size: 3rem;}
+        .dado { top: 40%; left: 90%; font-size: 2.5rem; }
+        .moeda { top: 45%; left: 5%; font-size: 2.5rem; }
+
+        /* CAIXA PRINCIPAL DO SISTEMA */
+        .container {
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            background: rgba(20, 20, 20, 0.85);
+            padding: 40px 20px;
+            border-radius: 20px;
+            /* Borda Rosa Neon */
+            border: 2px solid #ff107a;
+            box-shadow: 0 0 20px rgba(255, 16, 122, 0.4), inset 0 0 10px rgba(255, 16, 122, 0.2);
+            z-index: 1; /* Fica acima dos trevos */
+        }
+
+        /* TÍTULO VERDE NEON */
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+            color: #39ff14;
+            text-shadow: 0 0 5px #39ff14, 0 0 15px #39ff14, 0 0 30px #39ff14;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        p.subtitle {
+            font-size: 0.9rem;
+            color: #aaaaaa;
+            margin-bottom: 30px;
+        }
+
+        /* O NÚMERO DO CÁLCULO */
+        .display-energy {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 20px 0;
+            height: 80px;
+            text-shadow: 0 0 10px #ffffff;
+        }
+
+        /* CAIXA DO RESULTADO */
+        .result-box {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 20px 0;
+            min-height: 60px;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed #555;
+        }
+
+        /* BOTÃO ROSA NEON */
+        .action-btn {
+            background-color: transparent;
+            border: 2px solid #39ff14;
+            color: #39ff14;
+            padding: 18px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px #39ff14, inset 0 0 10px #39ff14;
+            text-shadow: 0 0 5px #39ff14;
+            transition: all 0.2s;
+            margin-top: 10px;
+        }
+
+        .action-btn:active {
+            transform: scale(0.95);
+            background-color: #39ff14;
+            color: #000;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- ENFEITES DE FUNDO -->
+<div class="fundo-sorte trevo1">🍀</div>
+<div class="fundo-sorte trevo2">☘️</div>
+<div class="fundo-sorte trevo3">🍀</div>
+<div class="fundo-sorte trevo4">☘️</div>
+<div class="fundo-sorte dado">🎲</div>
+<div class="fundo-sorte moeda">💰</div>
+
+<!-- SISTEMA PRINCIPAL -->
+<div class="container">
+    <h1>SISTEMA VNGREEN</h1>
+    <p class="subtitle">Análise Lógica 369 de Padrões</p>
+    
+    <div class="display-energy" id="teslaDigit">--</div>
+    <div class="result-box" id="gameResult">SISTEMA AGUARDANDO...</div>
+    
+    <button class="action-btn" onclick="iniciarDecodificacao()">GERAR ENTRADA 🍀</button>
+</div>
+
+<!-- LÓGICA DE PROGRAMAÇÃO (JAVASCRIPT) -->
+<script>
+    // 1. Dividimos a sua lista nos grupos de Tesla
+    
+    // Força 9 (Singularidade - Destaque Rosa Neon)
+    const grupo_9 = [
+        "The big dog house", "Pink Clover xxxl", "Big bass splash", 
+        "Bigger bass splash", "Big bass hold", "Big bass splash 1000", 
+        "Power Merling", "Madame destiny megaways", "O viralata caramelo", 
+        "With heart megaways", "3 buzz", "Hot fiesta", "Muertos multiplier"
+    ]; 
+
+    // Força 3 e 6 (Controle - Destaque Verde Neon)
+    const grupo_3_6 = [
+        "Sweet bonanza 2500", "Sweet bonanza xM", "Power off Thor", 
+        "Zombie school", "5 lions megaways", "5 lions megaways 2", 
+        "The dog house", "Sky bounty", "The dog house multihold", 
+        "Fury of Odin", "Capitain kraken", "Jokers jewes hold Spin", 
+        "Jokers revenge", "Fire strike 2", "Fire strike", "Wheel of happiness"
+    ]; 
+
+    // Força Comum (Outros Padrões - Destaque Branco)
+    const grupo_comum = [
+        "Anaconda gold", "Starlight wins", "Finger lickes free spins", 
+        "Pinups girls", "Wild celebrity bus", "Barn yard megahays", 
+        "Raging waterfall M", "Beware the deep M", "Wild wild pearls", 
+        "Chilli heat M", "Mustang trail", "777 ultra burn", 
+        "Christimas vários M", "Super 7s", "Diamond strik", 
+        "Big bass Blizzard", "Super gummy strike", "Dragon hero", 
+        "Santas slay", "Ice mints", "North Guardian", "Pandas fortune", 
+        "Fátima panda", "Cash patrol", "Money stackes"
+    ];
+
+    function iniciarDecodificacao() {
+        const btn = document.querySelector('.action-btn');
+        btn.disabled = true; // Desativa o botão enquanto gira
+        btn.innerText = "CALCULANDO...";
+        
+        // Efeito visual de números passando rápido
+        let alternador = setInterval(() => {
+            document.getElementById('teslaDigit').innerText = Math.floor(Math.random() * 9) + 1;
+        }, 50);
+
+        // Depois de 1 segundo (1000ms), a mágica matemática acontece
+        setTimeout(() => {
+            clearInterval(alternador);
+            
+            // Lógica Tesla: Pega os milissegundos exatos atuais
+            const exatoMomento = Date.now(); 
+            
+            // Fórmula da Raiz Digital do número
+            let raizDigital = 1 + ((exatoMomento - 1) % 9);
+            
+            document.getElementById('teslaDigit').innerText = raizDigital;
+            
+            let jogoEscolhido = "";
+            let caixaResultado = document.getElementById('gameResult');
+            
+            // Decide o jogo com base na Raiz Digital do momento do clique
+            if (raizDigital === 9) {
+                // Efeito Rosa Neon
+                document.getElementById('teslaDigit').style.color = "#ff107a";
+                document.getElementById('teslaDigit').style.textShadow = "0 0 15px #ff107a, 0 0 30px #ff107a";
+                
+                const index = Math.floor(Math.random() * grupo_9.length);
+                jogoEscolhido = "🎯 " + grupo_9[index];
+                caixaResultado.style.color = "#ff107a";
+                caixaResultado.style.borderColor = "#ff107a";
+
+            } else if (raizDigital === 3 || raizDigital === 6) {
+                // Efeito Verde Neon
+                document.getElementById('teslaDigit').style.color = "#39ff14";
+                document.getElementById('teslaDigit').style.textShadow = "0 0 15px #39ff14, 0 0 30px #39ff14";
+                
+                const index = Math.floor(Math.random() * grupo_3_6.length);
+                jogoEscolhido = "🍀 " + grupo_3_6[index];
+                caixaResultado.style.color = "#39ff14";
+                caixaResultado.style.borderColor = "#39ff14";
+
+            } else {
+                // Efeito Neutro (Branco)
+                document.getElementById('teslaDigit').style.color = "#ffffff";
+                document.getElementById('teslaDigit').style.textShadow = "0 0 15px #ffffff";
+                
+                const index = Math.floor(Math.random() * grupo_comum.length);
+                jogoEscolhido = "🎲 " + grupo_comum[index];
+                caixaResultado.style.color = "#ffffff";
+                caixaResultado.style.borderColor = "#555";
+            }
+            
+            caixaResultado.innerText = jogoEscolhido;
+            
+            // Volta o botão ao normal
+            btn.innerText = "GERAR NOVA ENTRADA 🍀";
+            btn.disabled = false;
+            
+        }, 1000); 
+    }
+</script>
+
+</body>
+</html>
